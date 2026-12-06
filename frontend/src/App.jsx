@@ -1,121 +1,97 @@
+
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Stepper from './components/Stepper'
 import './App.css'
 
+const steps = [
+  { id: 'material', label: 'Material & Approvals' },
+  { id: 'options', label: 'Sensor Options' },
+  { id: 'application', label: 'Application' },
+  { id: 'contact', label: 'Contact & Review' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentStep, setCurrentStep] = useState(0)
+
+  function nextStep() {
+    setCurrentStep((step) =>
+      Math.min(step + 1, steps.length - 1)
+    )
+  }
+
+  function previousStep() {
+    setCurrentStep((step) =>
+      Math.max(step - 1, 0)
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="app">
+      <Header />
+
+      <main className="container main-content">
+        <section className="page-intro">
+          <p className="eyebrow">PRODUCT CONFIGURATION</p>
+
+          <h1>Configure your SRV sensor</h1>
+
+          <p className="page-description">
+            Select the configuration that best suits
+            your process requirements.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
 
-      <div className="ticks"></div>
+        <Stepper
+          steps={steps}
+          currentStep={currentStep}
+        />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <div className="form-layout">
+          <section className="panel form-panel">
+            <p className="step-caption">
+              Step {currentStep + 1} of {steps.length}
+            </p>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <h2>{steps[currentStep].label}</h2>
+
+            <div className="form-content">
+              <p>Configuration options will appear here.</p>
+            </div>
+
+            <div className="form-actions">
+              <button
+                className="button button-secondary"
+                onClick={previousStep}
+                disabled={currentStep === 0}
+              >
+                Back
+              </button>
+
+              <button
+                className="button button-primary"
+                onClick={nextStep}
+                disabled={currentStep === steps.length - 1}
+              >
+                Continue
+              </button>
+            </div>
+          </section>
+
+          <aside className="panel summary-panel">
+            <h2>Configuration Summary</h2>
+
+            <p className="summary-description">
+              Your selected sensor configuration
+              will appear here.
+            </p>
+          </aside>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
   )
 }
 
