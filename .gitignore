@@ -1,0 +1,13 @@
+# Frontend 
+node_modules/
+dist/
+
+# WordPress
+wp-config.php
+
+# Environment
+.env
+
+# System files
+.DS_Store
+Thumbs.db
