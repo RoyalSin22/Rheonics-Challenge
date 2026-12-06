@@ -1,3 +1,4 @@
+
 services:
   wordpress:
     image: wordpress:7.1.5-php8.3-apache
@@ -10,8 +11,10 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wordpress_data:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: mariadb:12.3.4
@@ -22,6 +25,12 @@ services:
       MARIADB_ROOT_PASSWORD: root
     volumes:
       - db_data:/var/lib/mysql
+      - ./database/wordpress.sql:/docker-entrypoint-initdb.d/01-wordpress.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
 volumes:
   wordpress_data:
