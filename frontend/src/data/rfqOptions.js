@@ -69,6 +69,13 @@ export const initialFormData = {
   application: '',
   quantity: '1',
   comments: '',
+    // Contact information
+  firstName: '',
+  lastName: '',
+  company: '',
+  email: '',
+  phone: '',
+  country: '',
 }
 
 
@@ -321,5 +328,56 @@ export const applicationFields = [
     type: 'textarea',
     maxLength: 2000,
     required: false,
+  },
+]
+
+export const contactFields = [
+  {
+    name: 'firstName',
+    label: 'First Name',
+    type: 'text',
+    autoComplete: 'given-name',
+    maxLength: 80,
+    required: true,
+  },
+  {
+    name: 'lastName',
+    label: 'Last Name',
+    type: 'text',
+    autoComplete: 'family-name',
+    maxLength: 80,
+    required: true,
+  },
+  {
+    name: 'company',
+    label: 'Company',
+    type: 'text',
+    autoComplete: 'organization',
+    maxLength: 150,
+    required: true,
+  },
+  {
+    name: 'email',
+    label: 'Email Address',
+    type: 'email',
+    autoComplete: 'email',
+    maxLength: 254,
+    required: true,
+  },
+  {
+    name: 'phone',
+    label: 'Phone Number',
+    type: 'tel',
+    autoComplete: 'tel',
+    maxLength: 30,
+    required: false,
+  },
+  {
+    name: 'country',
+    label: 'Country',
+    type: 'text',
+    autoComplete: 'country-name',
+    maxLength: 100,
+    required: true,
   },
 ]

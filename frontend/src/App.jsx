@@ -5,18 +5,25 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Stepper from './components/Stepper'
 import MaterialApprovals from './components/MaterialApprovals'
-import FormSummary from './components/FormSummary'
+import SensorOptions from './components/SensorOptions'
 import ApplicationIndustries from './components/ApplicationIndustries'
+import ContactReview from './components/ContactReview'
+import FormSummary from './components/FormSummary'
+import Confirmation from './components/Confirmation'
+
 import { initialFormData } from './data/rfqOptions'
 import { clearHiddenValues } from './utils/conditions'
-import { validateStep } from './utils/validation'
-import SensorOptions from './components/SensorOptions'
+import {
+  validateStep,
+  validateForm,
+} from './utils/validation'
+
 import './App.css'
 
 const steps = [
   { id: 'material', label: 'Material & Approvals' },
   { id: 'options', label: 'Sensor Options' },
-  { id: 'application', label: 'Application' },
+  { id: 'application', label: 'Applications & Industries' },
   { id: 'contact', label: 'Contact & Review' },
 ]
 
@@ -24,6 +31,23 @@ function App() {
   const [currentStep, setCurrentStep] = useState(0)
   const [formData, setFormData] = useState(initialFormData)
   const [errors, setErrors] = useState({})
+  const [isSubmitted, setIsSubmitted] = useState(false)
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0 })
+  }
+
+  function focusFirstError(nextErrors) {
+    const firstField = Object.keys(nextErrors)[0]
+
+    if (!firstField) return
+
+    requestAnimationFrame(() => {
+      document
+        .getElementsByName(firstField)[0]
+        ?.focus()
+    })
+  }
 
   function handleChange(name, value) {
     const nextValues = clearHiddenValues({
@@ -39,11 +63,12 @@ function App() {
   }
 
   function nextStep() {
-    const newErrors = validateStep(currentStep, formData)
+    const nextErrors = validateStep(currentStep, formData)
 
-    setErrors(newErrors)
+    setErrors(nextErrors)
 
-    if (Object.keys(newErrors).length > 0) {
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstError(nextErrors)
       return
     }
 
@@ -51,7 +76,7 @@ function App() {
       Math.min(step + 1, steps.length - 1)
     )
 
-    window.scrollTo({ top: 0 })
+    scrollToTop()
   }
 
   function previousStep() {
@@ -61,49 +86,84 @@ function App() {
       Math.max(step - 1, 0)
     )
 
-    window.scrollTo({ top: 0 })
+    scrollToTop()
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    if (currentStep < steps.length - 1) {
+      nextStep()
+      return
+    }
+
+    const cleanValues = clearHiddenValues(formData)
+
+    const invalidStep = validateForm(cleanValues).find(
+      ({ errors }) => Object.keys(errors).length > 0
+    )
+
+    if (invalidStep) {
+      setCurrentStep(invalidStep.step)
+      setErrors(invalidStep.errors)
+      focusFirstError(invalidStep.errors)
+      return
+    }
+
+    setFormData(cleanValues)
+    setErrors({})
+    setIsSubmitted(true)
+
+    scrollToTop()
+  }
+
+  function handleReset() {
+    setFormData({
+      ...initialFormData,
+      industries: [],
+    })
+
+    setCurrentStep(0)
+    setErrors({})
+    setIsSubmitted(false)
+
+    scrollToTop()
+  }
+
+  function handleEdit() {
+    setIsSubmitted(false)
+    setCurrentStep(0)
+    setErrors({})
+
+    scrollToTop()
   }
 
   function renderStep() {
+    const props = {
+      values: formData,
+      errors,
+      onChange: handleChange,
+    }
+
     switch (currentStep) {
       case 0:
-        return (
-          <MaterialApprovals
-            values={formData}
-            errors={errors}
-            onChange={handleChange}
-          />
-        )
+        return <MaterialApprovals {...props} />
 
-      
-case 1:
-  return (
-    <SensorOptions
-      values={formData}
-      errors={errors}
-      onChange={handleChange}
-    />
-  )
+      case 1:
+        return <SensorOptions {...props} />
 
-
-      
-case 2:
-  return (
-    <ApplicationIndustries
-      values={formData}
-      errors={errors}
-      onChange={handleChange}
-    />
-  )
-
+      case 2:
+        return <ApplicationIndustries {...props} />
 
       case 3:
-        return <p>Contact information and final review.</p>
+        return <ContactReview {...props} />
 
       default:
         return null
     }
   }
+
+  const isLastStep = currentStep === steps.length - 1
 
   return (
     <div className="app">
@@ -111,7 +171,9 @@ case 2:
 
       <main className="container main-content">
         <section className="page-intro">
-          <p className="eyebrow">PRODUCT CONFIGURATION</p>
+          <p className="eyebrow">
+            PRODUCT CONFIGURATION
+          </p>
 
           <h1>Configure your SRV sensor</h1>
 
@@ -123,48 +185,66 @@ case 2:
 
         <Stepper
           steps={steps}
-          currentStep={currentStep}
+          currentStep={
+            isSubmitted ? steps.length : currentStep
+          }
         />
 
         <div className="form-layout">
-          <section className="panel form-panel">
-            <p className="step-caption">
-              Step {currentStep + 1} of {steps.length}
-            </p>
+          {isSubmitted ? (
+            <Confirmation
+              values={formData}
+              onReset={handleReset}
+              onEdit={handleEdit}
+            />
+          ) : (
+            <section className="panel form-panel">
+              <p className="step-caption">
+                Step {currentStep + 1} of {steps.length}
+              </p>
 
-            <h2>{steps[currentStep].label}</h2>
+              <h2>{steps[currentStep].label}</h2>
 
-            <form
-              noValidate
-              onSubmit={(event) => {
-                event.preventDefault()
-                nextStep()
-              }}
-            >
-              <div className="form-content">
-                {renderStep()}
-              </div>
+              <form
+                noValidate
+                onSubmit={handleSubmit}
+              >
+                <div className="form-content">
+                  {renderStep()}
+                </div>
 
-              <div className="form-actions">
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={previousStep}
-                  disabled={currentStep === 0}
-                >
-                  Back
-                </button>
+                {Object.keys(errors).length > 0 && (
+                  <div
+                    className="validation-notice"
+                    role="alert"
+                  >
+                    Please review the highlighted
+                    fields before continuing.
+                  </div>
+                )}
 
-                <button
-                  type="submit"
-                  className="button button-primary"
-                  disabled={currentStep === steps.length - 1}
-                >
-                  Continue
-                </button>
-              </div>
-            </form>
-          </section>
+                <div className="form-actions">
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={previousStep}
+                    disabled={currentStep === 0}
+                  >
+                    Back
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="button button-primary"
+                  >
+                    {isLastStep
+                      ? 'Complete Configuration'
+                      : 'Continue'}
+                  </button>
+                </div>
+              </form>
+            </section>
+          )}
 
           <FormSummary values={formData} />
         </div>

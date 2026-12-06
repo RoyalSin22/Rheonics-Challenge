@@ -8,6 +8,7 @@ import {
   hygienicOptions,
   sensorFields,
   applicationFields,
+  contactFields,
 } from '../data/rfqOptions'
 
 import { isFieldVisible } from './conditions'
@@ -78,6 +79,29 @@ function validateFields(fields, values) {
 
     if (isEmpty) continue
 
+if (field.type === 'email') {
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  if (!emailPattern.test(value.trim())) {
+    errors[field.name] = 'Please enter a valid email address.'
+    continue
+  }
+}
+
+if (field.type === 'tel') {
+  const phonePattern = /^\+?[\d\s().-]+$/
+  const digits = value.replace(/\D/g, '')
+
+  if (
+    !phonePattern.test(value.trim()) ||
+    digits.length < 7 ||
+    digits.length > 15
+  ) {
+    errors[field.name] = 'Please enter a valid phone number.'
+    continue
+  }
+}
+
     if (field.type === 'checkbox') {
       const valid = Array.isArray(value) &&
         value.every((item) =>
@@ -131,6 +155,7 @@ function validateFields(fields, values) {
 
 
 
+
 export function validateStep(step, values) {
   switch (step) {
     case 0:
@@ -142,8 +167,19 @@ export function validateStep(step, values) {
     case 2:
       return validateFields(applicationFields, values)
 
+    case 3:
+      return validateFields(contactFields, values)
+
     default:
       return {}
   }
 }
+
+export function validateForm(values) {
+  return [0, 1, 2, 3].map((step) => ({
+    step,
+    errors: validateStep(step, values),
+  }))
+}
+
 
