@@ -1,132 +1,268 @@
 # Rheonics SRV — WordPress Product Page
 
-## Project Overview
+## 1. Project Overview
 
 This project implements a standalone product page for the Rheonics SRV inline process viscometer as part of the Junior Web Developer Technical Challenge.
 
-The page provides product information, features, process benefits, technical specifications, documentation resources, and quotation links.
+The page presents product information, features, process benefits, technical specifications, documentation resources, and quotation links.
 
-## Technology Stack
+The objective is to provide a professional, responsive, and editable product presentation that follows Rheonics branding.
 
-- WordPress 7.1.5
-- Twenty Twenty-Five theme
-- PHP 8.3
-- MariaDB 12.3.4
-- Docker and Docker Compose
-- Gutenberg
-- HTML and CSS
+## 2. Technology Stack
 
-## Setup Instructions
+| Technology | Version / Description |
+|---|---|
+| WordPress | 7.1.5 |
+| PHP | 8.3 |
+| MariaDB | 12.3.4 |
+| Theme | Twenty Twenty-Five |
+| Editor | Gutenberg |
+| Environment | Docker and Docker Compose |
+| Styling | HTML and CSS |
+
+## 3. Setup Instructions
 
 ### Prerequisites
 
-- Docker Desktop
-- Docker Compose
+- Docker Desktop.
+- Docker Compose.
+- A modern web browser.
+- Local port 8082 available.
 
 ### Installation
 
-Open a terminal inside the `wordpress` directory and run:
+Clone the repository:
+
+```bash
+git clone https://github.com/RoyalSin22/Rheonics-Challenge.git
+```
+
+Navigate to the WordPress directory:
+
+```bash
+cd Rheonics-Challenge/wordpress
+```
+
+Start the environment:
 
 ```bash
 docker compose up -d
 ```
 
+Check the container status:
+
+```bash
+docker compose ps
+```
+
 Once the containers are running, open:
 
-- Product page: http://localhost:8082
+- Product page: http://localhost:8082/
 - Administration panel: http://localhost:8082/wp-admin/
 
-The database is imported automatically when a new database volume is initialized. Product images, theme files, and other WordPress resources are included in the `wp-content` directory.
+The database is automatically imported when a new database volume is initialized.
 
-To stop the application:
+Product images, theme files, and other WordPress resources are included in the `wp-content` directory.
+
+### Stop the Environment
 
 ```bash
 docker compose stop
 ```
 
-## Implementation Decisions
+### Restart the Environment
 
-The product page was designed as a standalone experience rather than a direct reproduction of the Rheonics corporate website.
+```bash
+docker compose up -d
+```
 
-Native Gutenberg blocks were used to ensure that the content remains editable through the WordPress administration panel.
+### Restore the Original Database
 
-The design follows the Rheonics visual identity:
+For a clean restoration of the assessment database:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+**Warning:** The `down -v` command removes the project's Docker volumes, including locally stored database changes. Use it only when a fresh restoration is required.
+
+### WordPress Administration
+
+The restored installation includes an existing WordPress administrator account.
+
+If administrator access is required, the local password can be reset using WordPress password recovery or an appropriate local administrator recovery procedure.
+
+Personal administrator credentials should not be included in the repository.
+
+### Environment Configuration
+
+Database connection settings are defined in `docker-compose.yml` for local development.
+
+No external database service or production environment is required.
+
+## 4. Project Structure
+
+```text
+wordpress/
+├── database/
+│   └── wordpress.sql
+├── wp-content/
+│   ├── themes/
+│   ├── plugins/
+│   └── uploads/
+├── docker-compose.yml
+└── README.md
+```
+
+The database export contains the WordPress page content, block configuration, and site settings.
+
+The `wp-content` directory contains the resources necessary to restore the product page.
+
+WordPress core is provided by the Docker image rather than duplicated in the repository.
+
+## 5. Implementation Decisions
+
+### 5.1. WordPress and Gutenberg
+
+WordPress was selected to provide an editable content management environment.
+
+Native Gutenberg blocks and the existing Twenty Twenty-Five theme were used to minimize unnecessary development complexity.
+
+The page remains editable through the WordPress administration interface.
+
+No custom WordPress theme, custom plugin, external CSS framework, or custom JavaScript was required.
+
+### 5.2. Product Page Structure
+
+The page includes:
+
+- Product introduction.
+- SRV product imagery.
+- Main features and benefits.
+- Technical specifications.
+- Application-related information.
+- Technical documentation resources.
+- Request for quotation calls to action.
+
+The design was developed as a standalone product presentation rather than a direct reproduction of the original Rheonics corporate website.
+
+### 5.3. Branding
 
 | Property | Value |
 |---|---|
-| Primary color | #005487 |
-| Accent color | #37AAE1 |
-| Text color | #3D3D3D |
-| Background | #FFFFFF |
+| Primary color | `#005487` |
+| Accent color | `#37AAE1` |
+| Text color | `#3D3D3D` |
+| Background | `#FFFFFF` |
 | Typography | Inter |
 
-Custom CSS provides responsive layouts, consistent spacing, reusable design variables, accessible focus indicators, and mobile navigation refinements.
+Official Rheonics logos and product imagery were used for the assessment.
 
-No custom plugins, external CSS frameworks, or custom JavaScript were required.
+Custom CSS provides responsive layouts, consistent spacing, reusable design variables, focus indicators, and navigation refinements.
 
-## Challenges and Solutions
+### 5.4. SEO and Accessibility
 
-### WordPress layout constraints
+The page uses basic web development practices, including:
 
-The default theme introduced unwanted margins and horizontal overflow. Scoped CSS rules were implemented to normalize the full-width blocks and maintain consistent layout dimensions.
+- Descriptive page content.
+- Structured heading hierarchy.
+- Semantic content organization.
+- Product image descriptions.
+- Descriptive navigation and resource links.
+- Responsive layouts.
+- Visible interaction and focus states.
 
-### Responsive navigation
+The implementation does not claim formal SEO performance or accessibility certification.
 
-The native Gutenberg navigation block was adapted for desktop, tablet, and mobile devices.
+### 5.5. Docker Environment
 
-### Content portability
+Docker Compose provides a reproducible environment containing WordPress and MariaDB.
 
-Docker Compose, a database export, and the WordPress content directory were included to simplify restoration on another machine.
+Database initialization uses the included SQL export.
 
-## Testing
+Persistent volumes maintain local application and database state, while the included WordPress content directory provides the required themes and media resources.
 
-The page was visually reviewed across desktop, laptop, tablet, and mobile resolutions.
+## 6. Challenges and Solutions
 
-The following checks were performed:
+| Challenge | Solution |
+|---|---|
+| Default theme spacing and unwanted margins | Applied scoped CSS to normalize layout behavior. |
+| Horizontal overflow | Adjusted full-width block styles and responsive layout rules. |
+| Responsive navigation | Adapted the native Gutenberg navigation block. |
+| Content portability | Included the database export and WordPress content directory. |
+| Reproducible installation | Configured a Docker Compose environment with database initialization. |
+| Brand consistency | Applied Rheonics colors, typography settings, and official media resources. |
 
-- Responsive layout and content organization.
-- Product image rendering.
-- Header and footer rendering.
-- Mobile navigation.
-- Horizontal overflow on desktop and laptop.
-- Database restoration using independent Docker volumes.
-- WordPress administration and content editability after restoration.
+## 7. Testing
 
-The independent restoration test was completed successfully.
+The page was manually reviewed across desktop, laptop, tablet, and mobile layouts.
 
-Responsive screenshots are available in `../screenshots/wordpress/`.
+| Test | Observed Result |
+|---|---|
+| Product page rendering | Product content displayed. |
+| Product image rendering | Images displayed during visual review. |
+| Header and footer | Displayed across reviewed layouts. |
+| Responsive layout | Desktop, laptop, tablet, and mobile layouts reviewed. |
+| Horizontal overflow | Desktop and laptop checks performed. |
+| Database restoration | Independent Docker restoration completed successfully. |
 
-## Limitations
+The restoration test was performed using a separate Docker Compose project and independent database volumes.
 
-- This project is a local technical demonstration, not a production deployment.
-- Quotation buttons redirect to the official Rheonics quotation form.
-- The page does not implement an independent quotation submission backend.
-- Technical specifications should be interpreted according to the official product documentation and selected sensor configuration.
-- Docker credentials are intended for local development only.
+Responsive visual evidence is available in [screenshots/wordpress](../screenshots/wordpress/).
 
-## Tools and Resources
+Full cross-browser regression testing and a formal accessibility audit are outside the confirmed testing results.
 
-### Development tools
+## 8. Assumptions
 
-- Visual Studio Code
-- Docker Desktop
-- Chrome DevTools
-- GitHub Desktop
-- WordPress Gutenberg Editor
+- The product page is intended to demonstrate a proposed content presentation and user experience.
+- Product content is based on the Rheonics reference materials consulted during development.
+- Technical specifications may depend on the selected sensor variant and operating conditions.
+- Quotation links redirect users to the official Rheonics quotation form.
+- Application imagery supports the presentation of industrial use cases and should not be interpreted as proof of a specific installation configuration.
+- Local database settings are intended exclusively for development and assessment purposes.
+- The WordPress page and the React quotation prototype are independent technical deliverables.
 
-### Official resources
+## 9. Limitations
 
-- https://rheonics.com/
-- https://rheonics.com/products/srv/
-- https://rheonics.com/media-library/
-- https://rheonics.com/request-for-quotation/srv/
-- https://support.rheonics.com/
-- https://developer.wordpress.org/
+- The project is a local technical demonstration rather than a production deployment.
+- No independent quotation submission backend is implemented.
+- No commercial transaction or CRM integration is provided.
+- Technical specifications remain subject to official product documentation and engineering confirmation.
+- No production hosting, CDN, analytics, or caching infrastructure is configured.
+- Comprehensive accessibility certification and SEO performance measurement are outside the implemented scope.
+
+## 10. Tools and Resources
+
+### Development Tools
+
+- Visual Studio Code.
+- Docker Desktop.
+- Docker Compose.
+- Google Chrome DevTools.
+- GitHub Desktop.
+- WordPress Gutenberg Editor.
+
+### Documentation and Product Resources
+
+- Rheonics: https://rheonics.com/
+- Rheonics SRV: https://rheonics.com/products/srv/
+- Rheonics Media Library: https://rheonics.com/media-library/
+- Rheonics RFQ: https://rheonics.com/request-for-quotation/srv/
+- Rheonics Support: https://support.rheonics.com/
+- WordPress Developer Resources: https://developer.wordpress.org/
+- WordPress Documentation: https://wordpress.org/documentation/
+- Docker Compose: https://docs.docker.com/compose/
+- MDN Web Docs: https://developer.mozilla.org/
 
 ### AI Assistance
 
-- Claude: AI-assisted troubleshooting, code review, and documentation.
+- Claude: AI-assisted development, troubleshooting, code review, and technical documentation.
 
 ## Disclaimer
 
-This project was developed exclusively for technical assessment purposes. Rheonics trademarks, logos, and product imagery belong to their respective owners.
+This project was developed exclusively for the Rheonics Junior Web Developer Technical Challenge.
+
+Rheonics trademarks, logos, and product imagery belong to their respective owners.
+
+The project is an independent technical assessment implementation and is not an official production website.
