@@ -1,11 +1,32 @@
 
-import { materialOptions } from '../data/rfqOptions'
+import {
+  materialOptions,
+  approvalOptions,
+  hazlocCountryOptions,
+  hazlocClassificationOptions,
+  dustOptions,
+  hygienicOptions,
+  getOptionLabel,
+} from '../data/rfqOptions'
+
+import { isFieldVisible } from '../utils/conditions'
+
+const approvalFields = [
+  ['material', 'Sensor Material', materialOptions],
+  ['approval', 'EX Certification', approvalOptions],
+  ['hazlocCountry', 'Hazardous Location Country', hazlocCountryOptions],
+  [
+    'hazlocClassification',
+    'Hazardous Location Classification',
+    hazlocClassificationOptions,
+  ],
+  ['installationLocation', 'Installation Location'],
+  ['docLanguage', 'Document Language'],
+  ['dustCertification', 'Dust Certification', dustOptions],
+  ['hygienicCertification', 'Hygienic Certification', hygienicOptions],
+]
 
 export default function FormSummary({ values }) {
-  const material = materialOptions.find(
-    (option) => option.value === values.material
-  )
-
   return (
     <aside
       className="panel summary-panel"
@@ -25,19 +46,19 @@ export default function FormSummary({ values }) {
       </div>
 
       <dl className="summary-list">
-        <div className="summary-item">
-          <dt>Sensor Material</dt>
-          <dd>
-            {material?.label || 'Not selected'}
-          </dd>
-        </div>
+        {approvalFields
+          .filter(([name]) => isFieldVisible(name, values))
+          .map(([name, label, options]) => (
+            <div className="summary-item" key={name}>
+              <dt>{label}</dt>
 
-        <div className="summary-item">
-          <dt>Product Approvals</dt>
-          <dd>
-            {values.approval || 'Not selected'}
-          </dd>
-        </div>
+              <dd>
+                {options
+                  ? getOptionLabel(options, values[name])
+                  : values[name] || 'Not specified'}
+              </dd>
+            </div>
+          ))}
 
         <div className="summary-item">
           <dt>Sensor Options</dt>

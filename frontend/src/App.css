@@ -533,3 +533,92 @@
     font-size: 14px;
   }
 }
+
+/* Product approvals */
+
+.approval-section {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.approval-section h3 {
+  font-size: 20px;
+}
+
+.conditional-fields {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+
+.conditional-fields .radio-option {
+  background: var(--white);
+}
+
+.conditional-fields .radio-option.selected {
+  background: #edf6fb;
+}
+
+/* Text fields */
+
+.text-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.text-field .field-label,
+.text-field .field-description,
+.text-field .field-error {
+  margin: 0;
+}
+
+.form-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+.form-input:hover {
+  border-color: var(--primary);
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.form-input.invalid {
+  border-color: var(--error);
+}
+
+.option-label {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .conditional-fields {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .form-input {
+    font-size: 16px;
+  }
+}

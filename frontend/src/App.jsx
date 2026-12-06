@@ -8,6 +8,8 @@ import MaterialApprovals from './components/MaterialApprovals'
 import FormSummary from './components/FormSummary'
 
 import { initialFormData } from './data/rfqOptions'
+import { clearHiddenValues } from './utils/conditions'
+import { validateStep } from './utils/validation'
 
 import './App.css'
 
@@ -24,35 +26,32 @@ function App() {
   const [errors, setErrors] = useState({})
 
   function handleChange(name, value) {
-    setFormData((previous) => ({
-      ...previous,
+    const nextValues = clearHiddenValues({
+      ...formData,
       [name]: value,
-    }))
+    })
 
-    setErrors((previous) => ({
-      ...previous,
-      [name]: '',
-    }))
-  }
+    setFormData(nextValues)
 
-  function validateStep() {
-    const newErrors = {}
-
-    if (currentStep === 0 && !formData.material) {
-      newErrors.material = 'Please select a sensor material.'
+    if (Object.keys(errors).length > 0) {
+      setErrors(validateStep(currentStep, nextValues))
     }
-
-    setErrors(newErrors)
-
-    return Object.keys(newErrors).length === 0
   }
 
   function nextStep() {
-    if (!validateStep()) return
+    const newErrors = validateStep(currentStep, formData)
+
+    setErrors(newErrors)
+
+    if (Object.keys(newErrors).length > 0) {
+      return
+    }
 
     setCurrentStep((step) =>
       Math.min(step + 1, steps.length - 1)
     )
+
+    window.scrollTo({ top: 0 })
   }
 
   function previousStep() {
@@ -61,6 +60,8 @@ function App() {
     setCurrentStep((step) =>
       Math.max(step - 1, 0)
     )
+
+    window.scrollTo({ top: 0 })
   }
 
   function renderStep() {
@@ -94,9 +95,7 @@ function App() {
 
       <main className="container main-content">
         <section className="page-intro">
-          <p className="eyebrow">
-            PRODUCT CONFIGURATION
-          </p>
+          <p className="eyebrow">PRODUCT CONFIGURATION</p>
 
           <h1>Configure your SRV sensor</h1>
 
