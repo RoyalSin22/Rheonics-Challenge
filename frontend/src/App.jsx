@@ -10,7 +10,7 @@ import FormSummary from './components/FormSummary'
 import { initialFormData } from './data/rfqOptions'
 import { clearHiddenValues } from './utils/conditions'
 import { validateStep } from './utils/validation'
-
+import SensorOptions from './components/SensorOptions'
 import './App.css'
 
 const steps = [
@@ -75,8 +75,16 @@ function App() {
           />
         )
 
-      case 1:
-        return <p>Sensor configuration options.</p>
+      
+case 1:
+  return (
+    <SensorOptions
+      values={formData}
+      errors={errors}
+      onChange={handleChange}
+    />
+  )
+
 
       case 2:
         return <p>Application and industry information.</p>

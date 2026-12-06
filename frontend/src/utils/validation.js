@@ -6,44 +6,92 @@ import {
   hazlocClassificationOptions,
   dustOptions,
   hygienicOptions,
+  sensorFields,
 } from '../data/rfqOptions'
 
 import { isFieldVisible } from './conditions'
 
 const stepOneFields = [
-  ['material', materialOptions, 'Please select a sensor material.'],
-  ['approval', approvalOptions, 'Please select an EX approval.'],
-  ['hazlocCountry', hazlocCountryOptions, 'Please select a country.'],
-  [
-    'hazlocClassification',
-    hazlocClassificationOptions,
-    'Please select a hazardous location classification.',
-  ],
-  ['installationLocation', null, 'Please enter the installation location.'],
-  ['docLanguage', null, 'Please enter the document language.'],
-  ['dustCertification', dustOptions, 'Please select an option.'],
-  ['hygienicCertification', hygienicOptions, 'Please select an option.'],
-]
+  {
+    name: 'material',
+    label: 'Sensor Material',
+    options: materialOptions,
+  },
+  {
+    name: 'approval',
+    label: 'EX Certification',
+    options: approvalOptions,
+  },
+  {
+    name: 'hazlocCountry',
+    label: 'Hazardous Location Country',
+    options: hazlocCountryOptions,
+  },
+  {
+    name: 'hazlocClassification',
+    label: 'Hazardous Location Classification',
+    options: hazlocClassificationOptions,
+  },
+  {
+    name: 'installationLocation',
+    label: 'Installation Location',
+  },
+  {
+    name: 'docLanguage',
+    label: 'Document Language',
+  },
+  {
+    name: 'dustCertification',
+    label: 'Dust Certification',
+    options: dustOptions,
+  },
+  {
+    name: 'hygienicCertification',
+    label: 'Hygienic Certification',
+    options: hygienicOptions,
+  },
+].map((field) => ({
+  ...field,
+  required: true,
+}))
 
-export function validateStep(step, values) {
+function validateFields(fields, values) {
   const errors = {}
 
-  if (step === 0) {
-    for (const [name, options, message] of stepOneFields) {
-      if (!isFieldVisible(name, values)) continue
+  for (const field of fields) {
+    if (!isFieldVisible(field.name, values)) {
+      continue
+    }
 
-      const value = values[name]
+    const value = values[field.name]
+    const isEmpty = !String(value ?? '').trim()
 
-      if (!String(value ?? '').trim()) {
-        errors[name] = message
-      } else if (
-        options &&
-        !options.some((option) => option.value === value)
-      ) {
-        errors[name] = 'Please select a valid option.'
-      }
+    if (field.required && isEmpty) {
+      errors[field.name] = `${field.label} is required.`
+      continue
+    }
+
+    if (
+      !isEmpty &&
+      field.options &&
+      !field.options.some((option) => option.value === value)
+    ) {
+      errors[field.name] = 'Please select a valid option.'
     }
   }
 
   return errors
+}
+
+export function validateStep(step, values) {
+  switch (step) {
+    case 0:
+      return validateFields(stepOneFields, values)
+
+    case 1:
+      return validateFields(sensorFields, values)
+
+    default:
+      return {}
+  }
 }

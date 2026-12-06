@@ -7,6 +7,7 @@ import {
   dustOptions,
   hygienicOptions,
   getOptionLabel,
+  sensorFields,
 } from '../data/rfqOptions'
 
 import { isFieldVisible } from '../utils/conditions'
@@ -60,10 +61,47 @@ export default function FormSummary({ values }) {
             </div>
           ))}
 
-        <div className="summary-item">
-          <dt>Sensor Options</dt>
-          <dd>Not configured</dd>
-        </div>
+
+<div className="summary-group-heading">
+  Sensor Options
+</div>
+
+{sensorFields
+  .filter((field) =>
+    isFieldVisible(field.name, values)
+  )
+  .filter((field) =>
+    String(values[field.name] ?? '').trim()
+  )
+  .map((field) => (
+    <div
+      className="summary-item"
+      key={field.name}
+    >
+      <dt>{field.label}</dt>
+
+      <dd>
+        {field.options
+          ? getOptionLabel(
+              field.options,
+              values[field.name]
+            )
+          : values[field.name]}
+      </dd>
+    </div>
+  ))}
+
+{!sensorFields.some(
+  (field) =>
+    field.required &&
+    isFieldVisible(field.name, values) &&
+    values[field.name]
+) && (
+  <div className="summary-item">
+    <dd>Not configured</dd>
+  </div>
+)}
+
 
         <div className="summary-item">
           <dt>Application & Industry</dt>
