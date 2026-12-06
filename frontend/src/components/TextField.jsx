@@ -2,7 +2,7 @@
 export default function TextField({
   name,
   label,
-  value,
+  value = '',
   onChange,
   error,
   description,
@@ -10,6 +10,10 @@ export default function TextField({
   type = 'text',
   required = false,
   maxLength = 200,
+  min,
+  max,
+  step,
+  autoComplete,
 }) {
   const descriptionIds = [
     description && `${name}-description`,
@@ -20,6 +24,7 @@ export default function TextField({
     <div className="text-field">
       <label className="field-label" htmlFor={name}>
         {label}
+
         {required && (
           <span className="required-mark"> *</span>
         )}
@@ -41,7 +46,11 @@ export default function TextField({
         className={`form-input ${error ? 'invalid' : ''}`}
         value={value}
         placeholder={placeholder}
-        maxLength={maxLength}
+        maxLength={type !== 'number' ? maxLength : undefined}
+        min={min}
+        max={max}
+        step={step}
+        autoComplete={autoComplete}
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={descriptionIds || undefined}

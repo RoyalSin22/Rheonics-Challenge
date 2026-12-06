@@ -64,6 +64,11 @@ export const initialFormData = {
   probeLength: '',
   connectionTypeNormSize: '',
   electronics: '',
+    // Applications and industries
+  industries: [],
+  application: '',
+  quantity: '1',
+  comments: '',
 }
 
 
@@ -260,5 +265,61 @@ export const sensorFields = [
         description: 'Desktop electronics with 10.4" touchscreen.',
       },
     ],
+  },
+]
+
+
+export const industryOptions = [
+  'Printing and Coating',
+  'Industrial Mixing And Grinding',
+  'Food And Beverages',
+  'Energy And Hydrocarbons',
+  'Petrochemicals',
+  'Chemical',
+  'Automotive',
+  'Paper And Packaging',
+  'Life Sciences And Medical',
+  'Pumping And Pipeline',
+  'Marine',
+  'Mining, Minerals And Metals',
+  'Others',
+].map((label) => ({
+  value: label,
+  label,
+}))
+
+export const applicationFields = [
+  {
+    name: 'industries',
+    label: 'Industries',
+    description: 'Select all industries where you are looking to use the sensor.',
+    type: 'checkbox',
+    options: industryOptions,
+    required: true,
+  },
+  {
+    name: 'application',
+    label: 'Application',
+    description: 'Provide a brief introduction to your process.',
+    type: 'textarea',
+    maxLength: 2000,
+    required: true,
+  },
+  {
+    name: 'quantity',
+    label: 'Quantity required',
+    description: 'Please enter a number from 1 to 1000.',
+    type: 'number',
+    min: 1,
+    max: 1000,
+    required: true,
+  },
+  {
+    name: 'comments',
+    label: 'Additional comments / message',
+    description: 'Any other requirements specific to the quote.',
+    type: 'textarea',
+    maxLength: 2000,
+    required: false,
   },
 ]

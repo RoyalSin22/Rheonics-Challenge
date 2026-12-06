@@ -7,6 +7,7 @@ import {
   dustOptions,
   hygienicOptions,
   sensorFields,
+  applicationFields,
 } from '../data/rfqOptions'
 
 import { isFieldVisible } from './conditions'
@@ -55,6 +56,7 @@ const stepOneFields = [
   required: true,
 }))
 
+
 function validateFields(fields, values) {
   const errors = {}
 
@@ -64,24 +66,70 @@ function validateFields(fields, values) {
     }
 
     const value = values[field.name]
-    const isEmpty = !String(value ?? '').trim()
+
+    const isEmpty = Array.isArray(value)
+      ? value.length === 0
+      : !String(value ?? '').trim()
 
     if (field.required && isEmpty) {
       errors[field.name] = `${field.label} is required.`
       continue
     }
 
+    if (isEmpty) continue
+
+    if (field.type === 'checkbox') {
+      const valid = Array.isArray(value) &&
+        value.every((item) =>
+          field.options.some(
+            (option) => option.value === item
+          )
+        )
+
+      if (!valid) {
+        errors[field.name] = 'Please select valid options.'
+      }
+
+      continue
+    }
+
     if (
-      !isEmpty &&
       field.options &&
-      !field.options.some((option) => option.value === value)
+      !field.options.some(
+        (option) => option.value === value
+      )
     ) {
       errors[field.name] = 'Please select a valid option.'
+      continue
+    }
+
+    if (field.type === 'number') {
+      const number = Number(value)
+
+      if (
+        !Number.isInteger(number) ||
+        number < field.min ||
+        number > field.max
+      ) {
+        errors[field.name] =
+          `Enter a whole number from ${field.min} to ${field.max}.`
+      }
+    }
+
+    if (
+      field.maxLength &&
+      typeof value === 'string' &&
+      value.length > field.maxLength
+    ) {
+      errors[field.name] =
+        `Maximum ${field.maxLength} characters allowed.`
     }
   }
 
   return errors
 }
+
+
 
 export function validateStep(step, values) {
   switch (step) {
@@ -91,7 +139,11 @@ export function validateStep(step, values) {
     case 1:
       return validateFields(sensorFields, values)
 
+    case 2:
+      return validateFields(applicationFields, values)
+
     default:
       return {}
   }
 }
+

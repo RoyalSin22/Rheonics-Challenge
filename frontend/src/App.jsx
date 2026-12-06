@@ -6,7 +6,7 @@ import Footer from './components/Footer'
 import Stepper from './components/Stepper'
 import MaterialApprovals from './components/MaterialApprovals'
 import FormSummary from './components/FormSummary'
-
+import ApplicationIndustries from './components/ApplicationIndustries'
 import { initialFormData } from './data/rfqOptions'
 import { clearHiddenValues } from './utils/conditions'
 import { validateStep } from './utils/validation'
@@ -86,8 +86,16 @@ case 1:
   )
 
 
-      case 2:
-        return <p>Application and industry information.</p>
+      
+case 2:
+  return (
+    <ApplicationIndustries
+      values={formData}
+      errors={errors}
+      onChange={handleChange}
+    />
+  )
+
 
       case 3:
         return <p>Contact information and final review.</p>

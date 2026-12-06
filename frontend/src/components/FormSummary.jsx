@@ -103,10 +103,53 @@ export default function FormSummary({ values }) {
 )}
 
 
-        <div className="summary-item">
-          <dt>Application & Industry</dt>
-          <dd>Not selected</dd>
-        </div>
+        
+<div className="summary-group-heading">
+  Applications & Industries
+</div>
+
+<div className="summary-item">
+  <dt>Industries</dt>
+
+  <dd>
+    {values.industries.length > 0
+      ? (
+        <ul className="summary-industry-list">
+          {values.industries.map((industry) => (
+            <li key={industry}>
+              {industry}
+            </li>
+          ))}
+        </ul>
+      )
+      : 'Not selected'}
+  </dd>
+</div>
+
+<div className="summary-item">
+  <dt>Application</dt>
+  <dd className="summary-long-text">
+    {values.application.trim() || 'Not specified'}
+  </dd>
+</div>
+
+<div className="summary-item">
+  <dt>Quantity</dt>
+  <dd>
+    {values.quantity || 'Not specified'}
+  </dd>
+</div>
+
+{values.comments.trim() && (
+  <div className="summary-item">
+    <dt>Additional Comments</dt>
+
+    <dd className="summary-long-text">
+      {values.comments}
+    </dd>
+  </div>
+)}
+
       </dl>
 
       <p className="summary-note">
