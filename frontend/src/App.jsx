@@ -10,7 +10,7 @@ import ApplicationIndustries from './components/ApplicationIndustries'
 import ContactReview from './components/ContactReview'
 import FormSummary from './components/FormSummary'
 import Confirmation from './components/Confirmation'
-
+import successAudio from './assets/success.mp3'
 import { initialFormData } from './data/rfqOptions'
 import { clearHiddenValues } from './utils/conditions'
 import {
@@ -113,6 +113,12 @@ function App() {
     setFormData(cleanValues)
     setErrors({})
     setIsSubmitted(true)
+    const audio = new Audio(successAudio)
+
+      audio.volume = 0.25
+
+      audio.play().catch(() => {
+})
 
     scrollToTop()
   }
