@@ -17,7 +17,7 @@ The implementation prioritizes simplicity, maintainability, responsive design, r
 
 | Assessment | Description | Location |
 |---|---|---|
-| Part A — Research | Rheonics products, viscosity and density, and investment casting research | Google Drive — PDF link to be added |
+| Part A — Research | Rheonics products, viscosity and density, and investment casting research | [Research PDF](RheonicsResearch.pdf) |
 | Part B — Task 1 | WordPress SRV product page | [WordPress Project](wordpress/) |
 | Part B — Task 2 | SRV Request for Quotation frontend | [Frontend Project](frontend/) |
 | Part B — Task 3 | Quality assurance and visual evidence | [Screenshots](screenshots/) |
@@ -34,7 +34,7 @@ The research document covers:
 - Importance of viscosity and density monitoring.
 - Traditional measurement methods.
 
-| Part A — Research | Rheonics products, viscosity and density, and investment casting research | [Research PDF](Rheonics-Research.pdf) |
+| Part A — Research | Rheonics products, viscosity and density, and investment casting research | [Research PDF](RheonicsResearch.pdf) |
 
 ## Part B — Technical Projects
 
