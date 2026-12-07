@@ -34,7 +34,7 @@ The research document covers:
 - Importance of viscosity and density monitoring.
 - Traditional measurement methods.
 
-**Research document:** Google Drive PDF link to be added before submission.
+| Part A — Research | Rheonics products, viscosity and density, and investment casting research | [Research PDF](Rheonics-Research.pdf) |
 
 ## Part B — Technical Projects
 
