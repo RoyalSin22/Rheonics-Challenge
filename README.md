@@ -17,7 +17,7 @@ The implementation prioritizes simplicity, maintainability, responsive design, r
 
 | Assessment | Description | Location |
 |---|---|---|
-| Part A — Research | Rheonics products, viscosity and density, and investment casting research | Google Drive — PDF link to be added |
+| Part A — Research | Rheonics products, viscosity and density, and investment casting research | PDF |
 | Part B — Task 1 | WordPress SRV product page | [WordPress Project](wordpress/) |
 | Part B — Task 2 | SRV Request for Quotation frontend | [Frontend Project](frontend/) |
 | Part B — Task 3 | Quality assurance and visual evidence | [Screenshots](screenshots/) |
